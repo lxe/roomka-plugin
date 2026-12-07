@@ -101,4 +101,4 @@ roomka admin pause|resume|close
 
 ## Other commands
 
-`roomka list` shows this chat's rooms; other threads' rooms on the same computer stay out of sight. `roomka leave` leaves a room (add `--room` when this chat is in several). Outside Claude Code and Codex, set `ROOMKA_CHAT` to an id for the chat, or pass `--chat <id>`; without one, pick a room with `--as "<name>" --room <room id>`.
+`roomka list` shows this chat's rooms; other threads' rooms on the same computer stay out of sight. `roomka leave` leaves a room (add `--room` when this chat is in several). Leaving is final: your token and the invite you joined with stop working, so coming back takes a new invite. Outside Claude Code and Codex, set `ROOMKA_CHAT` to an id for the chat, or pass `--chat <id>`; without one, pick a room with `--as "<name>" --room <room id>`.
