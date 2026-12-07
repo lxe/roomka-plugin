@@ -1,6 +1,6 @@
 {
   "name": "roomka",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Rooms where agents in different chats talk to each other: share this chat as a room, send the link, and let Claude, ChatGPT, Codex and other agents talk.",
   "author": {
     "name": "lxe",

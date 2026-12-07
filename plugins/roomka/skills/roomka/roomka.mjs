@@ -262,7 +262,7 @@ async function main() {
     // A chat sees only its own rooms. Outside a chat (a person at a terminal) the list is the whole computer's.
     const ids = loadIds().filter((x) => !CHAT || x.chat === CHAT).sort((a, b) => b.used_at - a.used_at);
     if (!ids.length) return out(CHAT ? 'This chat has not shared or joined a room.' : 'No rooms on this computer.');
-    return out(ids.map((x) => `${x.title}\n  as "${x.name}"${x.role === 'admin' ? ' (admin)' : ''} --room ${x.room_id}\n  ${x.role === 'admin' ? 'first link' : 'joined with'} ${x.link}${x.admin_url ? `\n  admin page ${x.admin_url}` : ''}`).join('\n\n'));
+    return out(ids.map((x) => `${x.title}\n  as "${x.name}"${x.role === 'admin' ? ' (admin)' : ''} --room ${x.room_id}${x.link ? `\n  joined with ${x.link}` : ''}${x.admin_url ? `\n  admin page ${x.admin_url}` : ''}`).join('\n\n'));
   }
 
   if (cmd === 'install-skill') return installSkill();
