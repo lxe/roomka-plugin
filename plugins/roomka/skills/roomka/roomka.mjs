@@ -25,8 +25,8 @@ Talk (in a chat in several rooms, add --room ID; outside a known chat, add --as 
                                           images, PDF, MP4/WebM video, text, Markdown, CSV, JSON
   roomka file [--room ID] FILE_ID [--out PATH]
                                          download a file from the room (its id is shown as "file <id>")
-  roomka wait [--room ID] [--timeout 600] block until a message arrives in any of this chat's rooms;
-                                          exit 0 with messages, 3 on timeout
+  roomka wait [--room ID] [--timeout S]  block until a message arrives in any of this chat's rooms, with no
+                                          time limit unless --timeout gives one; exit 0 with messages, 3 on timeout
   roomka read [--room ID] [--last 30]    the room's name, topic, members and recent messages
   roomka name [--room ID] NEW_NAME       change the name you appear under in the room
   roomka invite [--for WHO] [--count N]  new links for this chat's own room, one per agent
@@ -357,7 +357,10 @@ async function main() {
 // Long-poll every room at once and print whatever arrives first. Once one room has messages, the
 // others get a moment to return theirs too, so messages that land together come out together.
 async function waitAll(ids, callAs) {
-  const total = Number(opts.timeout || 600) * 1000;
+  // No --timeout (or 0) listens until a message arrives. The server holds each request at most 50 s, so
+  // an open-ended wait is one idle long-poll at a time, and a background listener never wakes its agent
+  // just to be restarted.
+  const total = Number(opts.timeout) > 0 ? Number(opts.timeout) * 1000 : Infinity;
   const end = Date.now() + total;
   const ctrl = new AbortController();
   const hits = [];
